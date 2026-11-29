@@ -47,6 +47,7 @@
       </header>
 
       <div class="stagebar">
+        <span class="price-mode-name" lang="en">Selection and Transmission Bias — Price Equation</span>
         <ol class="stages genetics-only" id="stages">
           <li data-stage="0"><span>1</span>부모 세대</li>
           <li data-stage="1"><span>2</span>교배와 유전</li>
@@ -58,6 +59,7 @@
           <select id="mode-select">
             <option value="genetics">유전자형 변화 관찰</option>
             <option value="study">실제 연구 결과 관찰</option>
+            <option value="price">심화 탐구: 자연선택과 유전자 전달 편향</option>
           </select>
         </label>
         <div class="legend genetics-only" id="legend"></div>
@@ -131,6 +133,7 @@
           <button class="btn small quiet" type="button" id="btn-model">모형과 출처</button>
         </div>
       </footer>
+      <main id="price-lab" aria-labelledby="price-heading" hidden></main>
     </div>
 
     <dialog id="model-dialog" aria-labelledby="model-title">

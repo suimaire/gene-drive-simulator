@@ -16,6 +16,7 @@ import panelB from './view/figure5b.png?inline';
 import { CarrierChart } from './view/chart';
 import { Habitat, type Example, type HabitatPick } from './view/habitat';
 import { mosquitoIcon } from './view/mosquito';
+import { mountPriceLab } from './view/price';
 
 // ---------- 설정 (난수 시드는 주소의 ?seed= 로만 바꾼다) ----------
 const params = new URLSearchParams(location.search);
@@ -24,6 +25,7 @@ const seed = Number.isFinite(seedParam) && params.has('seed') ? Math.floor(seedP
 
 const director = new Director({ seed });
 let studyMode = false;
+let priceMode = false;
 const study = new StudyPlayback();
 
 const $ = <T extends HTMLElement = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector(sel) as T;
@@ -54,6 +56,7 @@ const ui = {
 };
 
 const pct = (f: number) => `${Math.round(f * 100)}%`;
+mountPriceLab($('#price-lab'));
 const pctOfE = (e: number) => {
   const v = dTransmissionProbability(e) * 100;
   return `${Number.isInteger(v) ? v : v.toFixed(1)}%`;
@@ -278,7 +281,13 @@ function renderStudy(): void {
 
 function showMode(): void {
   $('#app').classList.toggle('observing-study', studyMode);
+  $('#app').classList.toggle('observing-price', priceMode);
+  $('#price-lab').hidden = !priceMode;
   ui.lmoCard.hidden = true;
+  if (priceMode) {
+    restartClock();
+    return;
+  }
   for (const key of POP_KEYS) {
     const h = habs[key];
     const name = key === 'mendel' ? '멘델 유전' : '호밍 드라이브';
@@ -479,6 +488,7 @@ director.on((ev) => {
 ui.mode.addEventListener('change', () => {
   // Keep the inactive timeline, including an unfinished release or held example, intact.
   studyMode = ui.mode.value === 'study';
+  priceMode = ui.mode.value === 'price';
   study.playing = false;
   showMode();
 });
@@ -567,7 +577,7 @@ ui.dialog.addEventListener('click', (ev) => {
 });
 
 document.addEventListener('keydown', (ev) => {
-  if (ui.dialog.open || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  if (priceMode || ui.dialog.open || ev.ctrlKey || ev.metaKey || ev.altKey) return;
   const t = ev.target as HTMLElement;
   if (t instanceof HTMLInputElement || t instanceof HTMLSelectElement) return;
   if (ev.code === 'Space') {
@@ -580,7 +590,7 @@ document.addEventListener('keydown', (ev) => {
   }
 });
 document.addEventListener('keyup', (ev) => {
-  if (ev.code === 'Space' && !(ev.target instanceof HTMLInputElement || ev.target instanceof HTMLSelectElement)) ev.preventDefault();
+  if (!priceMode && ev.code === 'Space' && !(ev.target instanceof HTMLInputElement || ev.target instanceof HTMLSelectElement)) ev.preventDefault();
 });
 
 // ---------- 범례 ----------
@@ -604,12 +614,13 @@ new ResizeObserver(() => {
   if (Math.abs(fs - legendFs) > 0.5) {
     legendFs = fs;
     renderLegend();
-    if (!studyMode) renderSummary();
+    if (!studyMode && !priceMode) renderSummary();
   }
 }).observe(document.documentElement);
 
 // ---------- 애니메이션 루프 ----------
 function frame(dt: number, time: number): void {
+  if (priceMode) return;
   if (studyMode) {
     if (study.tick(dt)) renderStudy();
     return;
@@ -622,7 +633,7 @@ let frameId: number | null = null;
 let last: number | null = null;
 let motionTime = performance.now() / 1000;
 function schedule(): void {
-  if (frameId === null && !document.hidden && (!studyMode || study.playing))
+  if (frameId === null && !document.hidden && !priceMode && (!studyMode || study.playing))
     frameId = requestAnimationFrame(loop);
 }
 function restartClock(): void {

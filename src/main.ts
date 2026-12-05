@@ -240,7 +240,7 @@ function renderAll(): void {
 
 function renderStudyHeader(): void {
   ui.genNum.textContent = String(study.generation);
-  ui.genSub.textContent = study.finished ? '관찰 종료' : study.playing ? '기록 보는 중' : '관찰 기록';
+  ui.genSub.textContent = study.finished ? '관찰 종료' : study.playing ? '기록 재생 중' : '관찰 기록';
   ui.step.disabled = ui.play.disabled = study.finished;
   ui.step.textContent = '한 세대 관찰';
   ui.step.classList.remove('primary');
@@ -275,7 +275,7 @@ function renderStudy(): void {
     h.summary.innerHTML = `<div class="sum-head"><span class="sum-name">${cage.name}</span><b>${ended ? latest+'세대 관찰 종료' : latest+'세대'}</b></div>
       <div class="study-summary">기준 산란량　${cage.data[0].eggs.toLocaleString('ko-KR')}개</div>
       <div class="study-summary">이 세대 산란량　<b>${row.eggs.toLocaleString('ko-KR')}개</b></div>`;
-    $('.hab-rule.study-only', h.section).textContent = ended ? `${latest}세대 마지막 기록` : index ? '논문 속 파란 선' : '논문 속 빨간 선';
+    $('.hab-rule.study-only', h.section).textContent = ended ? `${latest}세대 마지막 기록` : index ? '원논문 파란 관찰선' : '원논문 빨간 관찰선';
   });
 }
 
@@ -555,7 +555,7 @@ function renderHistoryTable(): void {
     })
     .join('');
   ui.historyTable.innerHTML = head + `<tbody>${rows || '<tr><td colspan="12">가상 방사 후 기록됩니다.</td></tr>'}</tbody>`;
-  $('#seed-info').textContent = `난수 시드 ${ex.config.seed}. 주소 끝에 ?seed=숫자를 붙여 시드를 바꿀 수 있어요. 시드와 조작 순서가 같으면 결과도 같아요.`;
+  $('#seed-info').textContent = `난수 시드 ${ex.config.seed}. 주소 끝에 ?seed=숫자 를 붙이면 다른 시드로 실행합니다. 같은 시드와 같은 조작이면 같은 결과가 나옵니다.`;
 }
 
 ui.modelBtn.addEventListener('click', () => {

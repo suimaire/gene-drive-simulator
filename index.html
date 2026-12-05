@@ -71,7 +71,7 @@
           <div class="hab-label">
             <div class="hab-name genetics-only">멘델 유전</div>
             <div class="hab-name study-only">케이지 1</div>
-            <div class="hab-rule study-only">원논문 빨간 관찰선</div>
+            <div class="hab-rule study-only">논문 속 빨간 선</div>
             <div class="hab-rule genetics-only">e = 0 고정, D 전달 <b>50%</b></div>
           </div>
           <div class="hab-counts"></div>
@@ -83,7 +83,7 @@
           <div class="hab-label">
             <div class="hab-name genetics-only">호밍 드라이브</div>
             <div class="hab-name study-only">케이지 2</div>
-            <div class="hab-rule study-only">원논문 파란 관찰선</div>
+            <div class="hab-rule study-only">논문 속 파란 선</div>
             <div class="hab-rule genetics-only">e = <b class="drive-e">0.8</b>, D 전달 <b class="drive-p">90%</b></div>
           </div>
           <div class="hab-counts"></div>
@@ -98,7 +98,7 @@
             가상 집단에서 유전정보의 전달 방식만 바꿨는데도 여러 세대 후 구성비가 달라졌습니다.
             이러한 LMO를 실제 환경에 방출하려면 무엇을 추가로 확인해야 할까요?
           </p>
-          <button class="btn small" type="button" id="btn-lmo-hints">생각해 볼 관점</button>
+          <button class="btn small" type="button" id="btn-lmo-hints">생각할 단서 보기</button>
           <ul class="lmo-hints" id="lmo-hints" hidden>
             <li><b>확산 가능성</b>어디까지, 얼마나 빨리 퍼질 수 있는가</li>
             <li><b>장기적 지속</b>방사를 멈춘 뒤에도 얼마나 오래 남는가</li>
@@ -119,8 +119,8 @@
           <div class="study-only study-overview"><div class="study-key">
             <strong>모기 그림은 보유 비율을 나타냅니다.</strong>
             <span>빨강과 파랑은 드라이브 보유, 회색은 미보유입니다. 그림 하나는 5%입니다.</span>
-            <span>막대는 0세대 대비 산란량입니다. 원그림의 검정과 회색 선은 논문의 계산 결과입니다.</span>
-            <button type="button" id="btn-figure" class="btn small quiet">원그림 확대</button>
+            <span>막대는 0세대를 기준으로 한 산란량이에요. 논문 그림의 검은 선과 회색 선은 모형으로 계산한 값이에요.</span>
+            <button type="button" id="btn-figure" class="btn small quiet">논문 그림 크게 보기</button>
           </div><div class="study-figure"><img data-panel="b" alt="Figure 5b 상대 산란량, 세로선은 선택한 세대" /><i></i></div></div>
         </div>
         <div class="sum-pop drive" id="sum-drive"></div>
@@ -129,8 +129,8 @@
             <span class="diff-caption">두 집단 차이</span>
             <span class="diff-value" id="diff-value">0%p</span>
           </div>
-          <button class="btn small accent" type="button" id="btn-lmo">LMO 질문</button>
-          <button class="btn small quiet" type="button" id="btn-model">모형과 출처</button>
+          <button class="btn small accent" type="button" id="btn-lmo">LMO 질문 보기</button>
+          <button class="btn small quiet" type="button" id="btn-model">모형과 출처 보기</button>
         </div>
       </footer>
       <main id="price-lab" aria-labelledby="price-heading" hidden></main>
@@ -161,7 +161,7 @@
             <li>몸 색: W/W 청회색, D/W 청록색, D/D 진한 녹색. 배의 흰 점 개수는 D 대립유전자 수입니다.</li>
             <li>더듬이가 깃털 모양인 개체는 수컷입니다. 주황 고리는 0세대에 방사된 개체입니다.</li>
             <li>세대가 바뀔 때 부모는 흐려지며 물러나고, 자손은 어미 곁에서 새로 나타납니다.</li>
-            <li>모기를 누르면 그 개체의 부모와 물려받은 대립유전자를 볼 수 있습니다.</li>
+            <li>모기를 눌러 부모와 물려받은 대립유전자를 살펴보세요.</li>
           </ul>
         </section>
         <section>
@@ -201,8 +201,8 @@
         <section>
           <h3>조작</h3>
           <ul>
-            <li>스페이스: 재생 또는 일시정지, 오른쪽 화살표: 한 세대 관찰(다음 단계)</li>
-            <li>한 세대 관찰은 교배와 유전, 자손 등장 단계에서 멈춥니다. 다시 누르면 다음 단계로 넘어갑니다.</li>
+            <li>스페이스바를 누르면 재생하거나 잠시 멈춰요. 오른쪽 방향키를 누르면 한 세대씩 관찰하거나 다음 단계로 넘어가요.</li>
+            <li>‘한 세대 관찰’을 누르면 교배와 유전, 자손 등장 단계에서 멈춰요. 이어서 보려면 ‘다음 단계’를 눌러 주세요.</li>
             <li id="seed-info"></li>
           </ul>
         </section>
